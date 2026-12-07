@@ -1,4 +1,4 @@
-use std::path::{Path, PathBuf};
+use std::{path::PathBuf};
 use whoami::Platform;
 
 pub fn about() -> PathBuf {
@@ -7,10 +7,8 @@ pub fn about() -> PathBuf {
     match pltfm {
         Platform::Linux => PathBuf::from(format!("/home/{}", username)),
         Platform::Windows => PathBuf::from(format!("C:\\Users\\{}", username)),
+        Platform::Ios => PathBuf::from(format!("/Users/{}", username)),
         _ => PathBuf::from("Not found"),
     }
 }
 
-pub fn reverse_dir(dir: &Path) -> Option<PathBuf> {
-    dir.parent().map(Path::to_path_buf)
-}
