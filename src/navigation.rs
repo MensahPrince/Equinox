@@ -19,17 +19,29 @@ pub fn current_dir_path() -> PathBuf {
     env::current_dir().expect("couldnt get current dir")
 }
 
+// Returns `path`, or the current directory if `path` is empty
+pub fn resolve_dir(path: PathBuf) -> PathBuf {
+    if path.as_os_str().is_empty() {
+        current_dir_path()
+    } else {
+        path
+    }
+}
+
 //Accepts a path param as Pathbuf and navigates to it
 pub fn change_dir(path: PathBuf) -> io::Result<()> {
-    if !path.is_dir() {
-        io::Error::new(
-            io::ErrorKind::NotADirectory,
-            "Destination is not a directory",
-        );
+    if !path.exists() {
+        return Err(io::Error::new(
+            io::ErrorKind::NotFound,
+            "Directory does not exist",
+        ));
     }
 
-    if !path.exists() {
-        io::Error::new(io::ErrorKind::NotFound, "Directory does not exist");
+    if !path.is_dir() {
+        return Err(io::Error::new(
+            io::ErrorKind::NotADirectory,
+            "Destination is not a directory",
+        ));
     }
 
     env::set_current_dir(path)

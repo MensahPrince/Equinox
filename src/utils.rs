@@ -7,7 +7,7 @@ pub fn about() -> PathBuf {
     match pltfm {
         Platform::Linux => PathBuf::from(format!("/home/{}", username)),
         Platform::Windows => PathBuf::from(format!("C:\\Users\\{}", username)),
-        Platform::Ios => PathBuf::from(format!("/Users/{}", username)),
+        Platform::Mac =>PathBuf::from(format!("/Users/{}", username)),
         _ => PathBuf::from("Not found"),
     }
 }
