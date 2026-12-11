@@ -7,6 +7,5 @@ pub fn get_metadata(name: &str, path: PathBuf) -> std::io::Result<()> {
     final_dir.push(name);
 
     fs::metadata(final_dir)?;
-
     Ok(())
 }
